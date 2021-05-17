@@ -1,5 +1,5 @@
 # Nur wenn der Spieler das Holzschwert ausgewählt hat, bekommt er ein Etikett, wenn er in der Nähe der Lore sich befindet, die auf dem Halter-Rüstungsständer sitzt. Der Copilot erhält dann auch das Etikett.
-execute at @e[type=minecraft:armor_stand,tag=EtiFlugz.2Halter,sort=nearest,limit=1] run tag @a[distance=..10,team=TMFlugz.2Pilot,nbt={SelectedItem:{id:"minecraft:wooden_sword",tag:{flugzeug:"v2gegenstand"} } }] add EtiFlugz.2Steuer
+execute at @e[type=minecraft:armor_stand,tag=EtiFlugz.2Halter,sort=nearest,limit=1] run tag @a[distance=..10,team=TMFlugz.2Pilot,nbt={SelectedItem:{id:"minecraft:wooden_sword",tag:{EigFlugz.2Alle:true} } }] add EtiFlugz.2Steuer
 execute if entity @p[tag=EtiFlugz.2Steuer] run tag @e[type=minecraft:villager,tag=EtiFlugz.2PilotenSteuer] add EtiFlugz.2Steuer
 
 # Nur wenn der Spieler sich etwas mehr als einen halben Meter vom Flugzeug-Rüstungsständer entfernt und dabei auf roten Beton (Teil des Flugzeugs) steht, wird dem Rüstungsständer ein Etikett gegeben.

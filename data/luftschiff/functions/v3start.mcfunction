@@ -9,9 +9,9 @@ team add TMLuftS.3Pilot ["Luftschiff.3: ",{"text":"Piloten","bold":true}]
 gamemode survival @p[distance=..25,gamemode=!survival]
 
 # Dem nächstgelegenen Spieler werden ein Rüstungsständer, eine Leine und 64 Kohle ins Inventar gegeben.
-give @p[distance=..25] minecraft:armor_stand{luftschiff:"v3gegenstand",display:{Name:'{"text":"Andockplatz","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um eine Landeplattform für"','"Luftschiffe zu erstellen"']},EntityTag:{Small:true,Invisible:true,Marker:true,NoGravity:true,CustomNameVisible:true,CustomName:'{"text":"Andockplatz","bold":true}',Tags:["EtiLuftS.3Alle","EtiLuftS.3Andockplatz","EtiLuftS.3Erstellen"]} }
-give @p[distance=..25] minecraft:lead{luftschiff:"v3gegenstand",display:{Lore:['"Wirf die Leine mit Q um"','"zum Luftschiff oder"','"Andockplatz zu gelangen"'] } } 1
-give @p[distance=..25] minecraft:coal{luftschiff:"v3gegenstand"} 64
+give @p[distance=..25] minecraft:armor_stand{EigLuftS.3Alle:true,display:{Name:'{"text":"Andockplatz","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um eine Landeplattform für"','"Luftschiffe zu erstellen"']},EntityTag:{Small:true,Invisible:true,Marker:true,NoGravity:true,CustomNameVisible:true,CustomName:'{"text":"Andockplatz","bold":true}',Tags:["EtiLuftS.3Alle","EtiLuftS.3Andockplatz","EtiLuftS.3Erstellen"]} }
+give @p[distance=..25] minecraft:lead{EigLuftS.3Alle:true,display:{Lore:['"Wirf die Leine mit Q um"','"zum Luftschiff oder"','"Andockplatz zu gelangen"'] } } 1
+give @p[distance=..25] minecraft:coal{EigLuftS.3Alle:true} 64
 
 # Der Chunk wird aktiviert.
 forceload add ~ ~

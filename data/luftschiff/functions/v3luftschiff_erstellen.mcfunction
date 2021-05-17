@@ -2,8 +2,8 @@
 setblock ~ ~24 ~ minecraft:oak_planks replace
 
 # Das Schwert, dass der Spieler geworfen hat, bekommt die Eigenschaft, dass es sofort wieder aufgehoben werden kann und es wird 25 Meter höher teleportiert, wie auch der Spieler selbst.
-data merge entity @e[distance=..5,type=minecraft:item,nbt={Item:{tag:{luftschiff:"v3gegenstand"} } },sort=nearest,limit=1] {PickupDelay:0s}
-teleport @e[distance=..5,type=minecraft:item,nbt={Item:{tag:{luftschiff:"v3gegenstand"} } },sort=nearest,limit=1] ~ ~25 ~
+data merge entity @e[distance=..5,type=minecraft:item,nbt={Item:{tag:{EigLuftS.3Alle:true} } },sort=nearest,limit=1] {PickupDelay:0s}
+teleport @e[distance=..5,type=minecraft:item,nbt={Item:{tag:{EigLuftS.3Alle:true} } },sort=nearest,limit=1] ~ ~25 ~
 teleport @s ~ ~25 ~
 
 # Es wird der Rüstungsständer für das Luftschiff erstellt und er erhält den Wert 0, das später für das Fahren benutzt wird.

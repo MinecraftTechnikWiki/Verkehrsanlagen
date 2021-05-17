@@ -10,7 +10,7 @@ execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.2Luftschiff] run setblock 
 execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.2Luftschiff] run teleport @p[team=TMLuftS.2Pilot] ~-1 ~ ~
 
 # Dem Piloten wird ein Holzschwert mit dem Namen Steuerkreuz gegeben. Damit lässt sich das Luftschiff fahren.
-replaceitem entity @p[team=TMLuftS.2Pilot] weapon.mainhand minecraft:wooden_sword{luftschiff:"v2gegenstand",AttributeModifiers:[{AttributeName:"generic.attackDamage",Amount:-1,Name:"Extraschaden",Operation:0,UUIDLeast:1,UUIDMost:1,Slot:"mainhand"}],Unbreakable:true,Enchantments:[{id:-1}],HideFlags:6,display:{Name:'{"text":"Steuerkreuz","color":"gold","bold":true}',Lore:['"Wähle das Steuerkreuz"','"aus, um das Luftschiff zu fahren"']} }
+replaceitem entity @p[team=TMLuftS.2Pilot] weapon.mainhand minecraft:wooden_sword{EigLuftS.2Alle:true,AttributeModifiers:[{AttributeName:"minecraft:generic.attack_damage",Amount:-1,Name:"Extraschaden",Operation:0,UUID:[I;1,1,1,1],Slot:"mainhand"}],Unbreakable:true,Enchantments:[{id:-1}],HideFlags:6,display:{Name:'{"text":"Steuerkreuz","color":"gold","bold":true}',Lore:['"Wähle das Steuerkreuz"','"aus, um das Luftschiff zu fahren"']} }
 
 # Eine Nachricht an den Piloten, damit dieser weiss was er machen muss um das Luftschiff zu fahren.
 tellraw @p[team=TMLuftS.2Pilot] ["Luftschiff.2: ",{"text":"Wähle das Steuerkreuz aus und laufe in die gewünschte Richtung um das Luftschiff zu fahren.","bold":true}]

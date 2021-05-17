@@ -1,5 +1,5 @@
 # Nur wenn der Spieler das Holzschwert ausgewählt hat, bekommt er ein Etikett.
-tag @a[team=TMLuftS.2Pilot,nbt={SelectedItem:{id:"minecraft:wooden_sword",tag:{luftschiff:"v2gegenstand"} } }] add EtiLuftS.2Steuer
+tag @a[team=TMLuftS.2Pilot,nbt={SelectedItem:{id:"minecraft:wooden_sword",tag:{EigLuftS.2Alle:true} } }] add EtiLuftS.2Steuer
 
 # Nur wenn der Spieler sich etwas mehr als einen halben Meter vom Luftschiff-Rüstungsständer entfernt und dabei auf einem Steuerblock steht, wird dem Rüstungsständer ein Etikett gegeben.
 execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Luftschiff] at @s at @p[distance=0.8..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer] if block ~ ~-1 ~ #luftschiff:v2steuer run tag @s add EtiLuftS.2Fahren
@@ -10,7 +10,7 @@ execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Fahren] at @s if entity @
 execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Fahren] at @s if entity @p[distance=0.8..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer,x_rotation=45..90] run data merge entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,sort=nearest,limit=1] {CustomName:'{"bold":true,"color":"red","text":"Unten"}'}
 
 # Der Luftschiff-Rüstungsständer wird an der neuen Position des Spielers zentriert teleportiert, mit Blickrichtung.
-execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Fahren] at @s at @p[distance=0.8..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer] align xyz run teleport @s ~0.5 ~ ~0.5 ~ ~
+execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Fahren] at @s at @p[distance=0.8..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer,gamemode=!spectator] align xyz run teleport @s ~0.5 ~ ~0.5 ~ ~
 
 # Wenn der Rüstungsständer in eine Richtung schaut in die er bisher noch nicht geschaut hat, wird er genau in die Himmelsrichtung ausgerichtet und bekommt als Namen den der Himmelsrichtung.
 execute as @e[type=minecraft:armor_stand,tag=EtiLuftS.2Fahren,name=!"Norden",y_rotation=135..-135] run data merge entity @s {CustomName:'{"bold":true,"color":"blue","text":"Norden"}',Rotation:[180.0f,0.0f]}

@@ -19,4 +19,4 @@ tag @s[tag=EtiLuftS.3AndockenLuftschiff] remove EtiLuftS.3AndockenLuftschiff
 scoreboard players set @s PZLuftS.3Leine -20
 
 # Die geworfene Leine wird entfernt.
-kill @e[distance=..3,type=item,nbt={Item:{id:"minecraft:lead",tag:{luftschiff:"v3gegenstand"} } },sort=nearest,limit=1]
+kill @e[distance=..3,type=item,nbt={Item:{id:"minecraft:lead",tag:{EigLuftS.3Alle:true} } },sort=nearest,limit=1]

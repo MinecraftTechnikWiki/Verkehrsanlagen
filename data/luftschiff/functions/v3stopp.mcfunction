@@ -15,13 +15,13 @@ execute at @e[tag=EtiLuftS.3Luftschiff] run fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minec
 execute at @e[type=minecraft:area_effect_cloud,tag=EtiLuftS.3Kette] run fill ~ ~ ~ ~ ~1 ~ minecraft:air replace minecraft:oak_fence
 
 # Alle Gegenstände für das Luftschiff werden aus dem Inventar der Spielers entfernt.
-clear @a minecraft:wooden_sword{luftschiff:"v3gegenstand"}
-clear @a minecraft:armor_stand{luftschiff:"v3gegenstand"}
-clear @a minecraft:coal{luftschiff:"v3gegenstand"}
-clear @a minecraft:lead{luftschiff:"v3gegenstand"}
+clear @a minecraft:wooden_sword{EigLuftS.3Alle:true}
+clear @a minecraft:armor_stand{EigLuftS.3Alle:true}
+clear @a minecraft:coal{EigLuftS.3Alle:true}
+clear @a minecraft:lead{EigLuftS.3Alle:true}
 
 # Falls ein Gegenstand auf den Boden gedroppt wurde, erhält das ein Etikett. Alle Objekte für das Luftschiff werden entfernt.
-tag @e[type=minecraft:item,nbt={Item:{tag:{luftschiff:"v3gegenstand"} } }] add EtiLuftS.3Alle
+tag @e[type=minecraft:item,nbt={Item:{tag:{EigLuftS.3Alle:true} } }] add EtiLuftS.3Alle
 kill @e[tag=EtiLuftS.3Alle]
 
 # Der Chunk wird deaktiviert.

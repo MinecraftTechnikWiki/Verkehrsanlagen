@@ -6,10 +6,10 @@ execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.2Luftschiff] run fill ~17 
 execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.2Luftschiff] run fill ~17 ~15 ~17 ~-17 ~-4 ~-17 minecraft:air replace
 
 # Das Holzschwert wird aus dem Inventar entfernt.
-clear @a minecraft:wooden_sword{luftschiff:"v2gegenstand"}
+clear @a minecraft:wooden_sword{EigLuftS.2Alle:true}
 
 # Alle Rüstungsständer werden gelöscht.
-tag @e[type=minecraft:item,nbt={Item:{tag:{luftschiff:"v2gegenstand"} } }]
+tag @e[type=minecraft:item,nbt={Item:{tag:{EigLuftS.2Alle:true} } }]
 kill @e[type=minecraft:armor_stand,tag=EtiLuftS.2Alle]
 
 # Der Chunk wird deaktiviert.
