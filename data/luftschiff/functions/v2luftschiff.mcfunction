@@ -2,22 +2,29 @@
 fill ~15 ~15 ~15 ~-15 ~-15 ~-15 minecraft:air replace #luftschiff:v2drop-bloecke
 
 # Wenn der Spieler das Luftschiff um 90° oder 180° dreht, würden manche Teile davon weiterhin in der Luft bleiben, diese werden überprüft und entfernt
-execute rotated ~ 0 run fill ^-4 ^1 ^-15 ^4 ^15 ^-18 minecraft:air replace
-execute rotated ~ 0 unless block ^11 ^3 ^-1 minecraft:air run fill ^11 ^1 ^4 ^17 ^15 ^-6 minecraft:air replace
-execute rotated ~ 0 unless block ^-11 ^3 ^-1 minecraft:air run fill ^-11 ^1 ^4 ^-17 ^15 ^-6 minecraft:air replace
+fill ^-4 ^1 ^-15 ^4 ^15 ^-18 minecraft:air replace
+execute unless block ^11 ^3 ^-1 minecraft:air run fill ^11 ^1 ^4 ^17 ^15 ^-6 minecraft:air replace
+execute unless block ^-11 ^3 ^-1 minecraft:air run fill ^-11 ^1 ^4 ^-17 ^15 ^-6 minecraft:air replace
+
+title @p[distance=..2,team=TMLuftS.2Pilot,tag=EtiLuftS.2Ausgewaehlt] actionbar ["",{"text":"richtung == ","color":"gray","bold":true},{"entity":"@s","nbt":"data.\"EigLuftS.2Richtung\"","interpret":true}," ",{"text":"neigung == ","color":"gray","bold":true},{"entity":"@s","nbt":"data.\"EigLuftS.2Neigung\"","interpret":true}]
+
+data modify entity @s CustomName set from entity @s data."EigLuftS.2Neigung"
 
 # Wenn der spieler nach oben oder unten geschaut hat, während er das Luftschiff in eine Richtung bewegt hatte, so wird dieser, wie auch der Luftschiff-Rüstungsständer in die Richtung mit teleportiert
-execute as @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,name=!"Geradeaus"] run tellraw @p[distance=..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer] ["Luftschiff.2: ",{"selector":"@s"}]
-execute if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,name="Oben"] as @p[distance=..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer] at @s run teleport @s ~ ~1 ~
-execute if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,name="Oben"] run teleport @s ~ ~1 ~
-execute if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,name="Unten"] as @p[distance=..1.5,team=TMLuftS.2Pilot,tag=EtiLuftS.2Steuer] at @s run teleport @s ~ ~-1 ~
-execute if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiLuftS.2Neigung,name="Unten"] run teleport @s ~ ~-1 ~
+execute if entity @s[name="Oben"] as @p[distance=..2,team=TMLuftS.2Pilot,tag=EtiLuftS.2Ausgewaehlt] at @s run teleport @s ~ ~1 ~
+execute if entity @s[name="Oben"] run teleport @s ~ ~1 ~
+execute if entity @s[name="Unten"] as @p[distance=..2,team=TMLuftS.2Pilot,tag=EtiLuftS.2Ausgewaehlt] at @s run teleport @s ~ ~-1 ~
+execute if entity @s[name="Unten"] run teleport @s ~ ~-1 ~
+
+data modify entity @s CustomName set from entity @s data."EigLuftS.2Richtung"
+
+execute at @s run setblock ~ ~-3 ~ minecraft:structure_block{mode:"LOAD",name:"luftschiff:v2luftschiff",posY:0} replace
 
 # Je nach Blickrichtung des Spielers wird ein Konstruktionsblock mit entsprechender Rotation platziert
-execute at @s if entity @s[name="Westen"] run setblock ~ ~-3 ~ minecraft:structure_block{rotation:"NONE",mode:"LOAD",posX:-17,posY:0,posZ:-10,name:"luftschiff:v2luftschiff"} replace
-execute at @s if entity @s[name="Norden"] run setblock ~ ~-3 ~ minecraft:structure_block{rotation:"CLOCKWISE_90",mode:"LOAD",posX:10,posY:0,posZ:-17,name:"luftschiff:v2luftschiff"} replace
-execute at @s if entity @s[name="Osten"] run setblock ~ ~-3 ~ minecraft:structure_block{rotation:"CLOCKWISE_180",mode:"LOAD",posX:17,posY:0,posZ:10,name:"luftschiff:v2luftschiff"} replace
-execute at @s if entity @s[name="Süden"] run setblock ~ ~-3 ~ minecraft:structure_block{rotation:"COUNTERCLOCKWISE_90",mode:"LOAD",posX:-10,posY:0,posZ:17,name:"luftschiff:v2luftschiff"} replace
+execute at @s[name="Westen"] run data merge block ~ ~-3 ~ {rotation:"NONE",posX:-17,posZ:-10}
+execute at @s[name="Norden"] run data merge block ~ ~-3 ~ {rotation:"CLOCKWISE_90",posX:10,posZ:-17}
+execute at @s[name="Osten"] run data merge block ~ ~-3 ~ {rotation:"CLOCKWISE_180",posX:17,posZ:10}
+execute at @s[name="Süden"] run data merge block ~ ~-3 ~ {rotation:"COUNTERCLOCKWISE_90",posX:-10,posZ:17}
 
 # Neben dem Konstruktionsblock wird ein Redstone-Block platziert um diesen zu aktivieren
-execute at @s run setblock ~ ~-3 ~1 minecraft:redstone_block replace
+execute at @s run setblock ~ ~-2 ~ minecraft:redstone_block replace

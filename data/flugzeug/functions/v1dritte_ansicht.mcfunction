@@ -1,0 +1,3 @@
+# Wenn die Außenansicht aktivert wurde, so wird der Aussenansichts-Rüstungsständer von der Rotation her so teleportiert, dass er die gleiche Ausrichtung besitzt wie der Spieler. Anschließend wird von Rüstungsständer aus 20 Meter hinter ihm der Spieler teleportiert, sodass der Spieler eine dritte-Person-Ansicht für das Flugzeug erhält.
+execute rotated as @p[distance=..32,tag=EtiFlugz.1Ausgewaehlt,team=TMFlugz.1Pilot] run teleport @e[type=minecraft:marker,tag=EtiFlugz.1Sicht,sort=nearest,limit=1] ~ ~ ~ ~ ~
+execute at @e[type=minecraft:marker,tag=EtiFlugz.1Sicht,sort=nearest,limit=1] run teleport @p[distance=..32,tag=EtiFlugz.1Ausgewaehlt,team=TMFlugz.1Pilot] ^ ^0.5 ^-20

@@ -13,7 +13,7 @@ execute as @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station,tag=!EtiElyAb.1Ba
 
 # Wenn der Spieler mindestens vier Ticks in der Luft war und doch wieder auf dem Boden ist, wird ihm die Elytren entfernt und er erhält eine Nachricht, die Abfrage erfolgt durch ein Etikett
 tag @a[tag=EtiElyAb.1Abflug,scores={PZElyAb.1Luft=4..},nbt={OnGround:true}] add EtiElyAb.1Landung
-clear @a[tag=EtiElyAb.1Landung] minecraft:elytra{elytren-abschussrampe:"v1gegenstand"}
+clear @a[tag=EtiElyAb.1Landung] minecraft:elytra{EigElyAb.1Bauwerk:true}
 title @a[tag=EtiElyAb.1Landung] actionbar ["",{"text":"Da du gelandet bist, wurden deine Elytren entfernt","color":"gold","bold":true}]
 scoreboard players set @a[tag=EtiElyAb.1Landung] PZElyAb.1Luft 0
 tag @a[tag=EtiElyAb.1Landung] remove EtiElyAb.1Abflug
@@ -26,18 +26,18 @@ execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] positioned ~ ~2 
 scoreboard players add @a[tag=EtiElyAb.1Abflug] PZElyAb.1Luft 1
 
 # Wenn der Spieler sich auf der Abschussrampe befindet und das Etikett besitzt, erhält er die Elytren und einen Schwebekraft-Effekt damit er hochgeschossen wird
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] positioned ~ ~2 ~ run replaceitem entity @a[distance=..2,tag=EtiElyAb.1Abflug,scores={PZElyAb.1Luft=..4}] armor.chest minecraft:elytra{elytren-abschussrampe:"v1gegenstand",Enchantments:[{id:-1}],display:{Name:'{"text":"Leih-Elytren","color":"yellow","bold":true}',Lore:['"Rückgabe bei Landung"']} }
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] positioned ~ ~2 ~ run item replace entity @a[distance=..2,tag=EtiElyAb.1Abflug,scores={PZElyAb.1Luft=..4}] armor.chest with minecraft:elytra{EigElyAb.1Bauwerk:true,Enchantments:[{id:-1}],display:{Name:'{"text":"Leih-Elytren","color":"yellow","bold":true}',Lore:['"Rückgabe bei Landung"']} }
 execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] positioned ~ ~2 ~ run effect give @a[distance=..2,tag=EtiElyAb.1Abflug,scores={PZElyAb.1Luft=..4}] minecraft:levitation 1 100 true
 
 # Während des gesamten Flugs bekommt der Spieler einen Schutz-Effekt, damit er bei harten landen keinen Schaden erhält
 effect give @a[tag=EtiElyAb.1Abflug] minecraft:resistance 1 255 true
 
 # Wenn sich in der Nähe des Rüstungsständers neben der Abschussrampe ein gedroppter Rüstungsständer befindet, wird seine Anzahl auf zwei erhöht und erhält zur besseren Erkennung ein Etikett
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] run data merge entity @e[distance=..3,type=minecraft:item,nbt={Item:{id:"minecraft:armor_stand",Count:1b,tag:{elytren-abschussrampe:"v1gegenstand"} } },sort=nearest,limit=1] {Item:{Count:2b},Tags:["EtiElyAb.1Gegenstand"]}
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] run data merge entity @e[distance=..3,type=minecraft:item,nbt={Item:{id:"minecraft:armor_stand",Count:1b,tag:{EigElyAb.1Bauwerk:true} } },sort=nearest,limit=1] {Item:{Count:2b},Tags:["EtiElyAb.1Drop"]}
 
 # Wenn ein gedroppter Rüstungsständer in der Nähe liegt, wird das Bauwerk entfernt, die droppenden Teppiche ebenfalls und der Rüstungsständer im Bauwerk auch
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Gegenstand] run fill ~-3 ~ ~-3 ~3 ~3 ~3 minecraft:air replace
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Gegenstand] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:white_carpet"} }]
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Gegenstand] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:black_carpet"} }]
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Gegenstand] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:ladder"} }]
-execute as @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] at @s if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Gegenstand] run kill @s
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Drop] run fill ~-3 ~ ~-3 ~3 ~3 ~3 minecraft:air replace
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Drop] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:white_carpet"} }]
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Drop] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:black_carpet"} }]
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Drop] run kill @e[distance=..5,type=minecraft:item,nbt={Item:{id:"minecraft:ladder"} }]
+execute as @e[type=minecraft:armor_stand,tag=EtiElyAb.1Station] at @s if entity @e[distance=..3,type=minecraft:item,tag=EtiElyAb.1Drop] run kill @s

@@ -1,4 +1,4 @@
-# Das Auslöser-Punktestand-Ziel wird erstellt.
+# Das Auslöser-Punkte-Ziel wird erstellt.
 scoreboard objectives add PZLuftS.1Wert trigger ["Luftschiff.1: ",{"text":"Auslöser für Nachrichten","bold":true}]
 
 # Das Team für Piloten wird erstellt und der nächstgelegene Spieler wird in dieses gesteckt.
@@ -6,14 +6,15 @@ team add TMLuftS.1Pilot ["Luftschiff.1: ",{"text":"Piloten","bold":true}]
 team join TMLuftS.1Pilot @p[distance=..5,team=!TMLuftS.1Pilot]
 
 # Der Luftschiff-Rüstungsständer mit einem zweiten huckepack, wird 25 Meter über der Befehlsquelle erzeugt.
-summon minecraft:armor_stand ~ ~25 ~ {Small:true,NoGravity:true,Invisible:true,CustomName:'{"text":"Westen","color":"gold","bold":true}',Tags:["EtiLuftS.1Alle","EtiLuftS.1Luftschiff","EtiLuftS.1Richtung"],Rotation:[90.0f,0.0f],Passengers:[{id:"minecraft:armor_stand",Small:true,NoGravity:true,Invisible:true,CustomName:'{"text":"Geradeaus","color":"aqua","bold":true}',Tags:["EtiLuftS.1Alle","EtiLuftS.1Neigung"]}]}
+summon minecraft:marker ~ ~25.5 ~ {Tags:["EtiLuftS.1Alle","EtiLuftS.1Luftschiff"],Rotation:[90.0f,0.0f],data:{EigLuftS.1Richtung:'{"text":"Westen","color":"gold","bold":true}',EigLuftS.1Neigung:'{"text":"Geradeaus","color":"aqua","bold":true}',EigLuftS.1Tempomat:'{"text":"falsch","color":"red","bold":true}'} }
+
+item replace entity @p[team=TMLuftS.1Pilot] weapon.mainhand with minecraft:wooden_sword{EigLuftS.1Alle:true,EigLuftS.1Steuer:true,AttributeModifiers:[{AttributeName:"minecraft:generic.attack_damage",Amount:-1,Name:"Extraschaden",Operation:0,UUID:[I;0,0,0,1],Slot:"mainhand"}],Unbreakable:true,Enchantments:[{id:-1}],HideFlags:6,display:{Name:'{"text":"Steuerkreuz","color":"gold","bold":true}',Lore:['"Wähle das Steuerkreuz"','"aus, um das Luftschiff zu fahren"']} }
+
+execute as @e[type=minecraft:marker,tag=EtiLuftS.1Luftschiff,sort=nearest,limit=1] at @s run function luftschiff:v1luftschiff
 
 # Einen Block unter dem Luftschiff-Rüstungsständer wird ein Eichenholzbrett platziert, damit der Spieler bei der Teleportation auf festen Untegrund steht.
-execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.1Luftschiff] run setblock ~ ~-1 ~ minecraft:oak_planks replace
-execute at @e[type=minecraft:armor_stand,tag=EtiLuftS.1Luftschiff] run teleport @p[team=TMLuftS.1Pilot] ~ ~ ~
+execute at @e[type=minecraft:marker,tag=EtiLuftS.1Luftschiff,sort=nearest,limit=1] run teleport @p[team=TMLuftS.1Pilot] ~ ~ ~
 
-# Der Spieler bekommt den Wert acht gesetzt. Das sorgt dafür, dass das Luftschiff einen Tick später erstellt wird.
-scoreboard players set @p[team=TMLuftS.1Pilot] PZLuftS.1Wert 8
 
 # Der Chunk wird aktiviert.
 forceload add ~ ~
