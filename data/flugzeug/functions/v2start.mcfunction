@@ -17,11 +17,11 @@ execute at @e[type=minecraft:marker,tag=EtiFlugz.2Flugzeug] run summon minecraft
 # Ein Dorfbewohner wird erzeugt, der als Copilot fungiert. Immer wenn der Spieler in der Aussenansicht sich gerade befindet, lenkt er den Copiloten um so das Flugzeug zu lenken.
 execute at @e[type=minecraft:marker,tag=EtiFlugz.2Flugzeug] run summon minecraft:villager ~ ~ ~ {Silent:true,Invulnerable:true,NoGravity:true,PersistenceRequired:true,CustomName:'{"text":"Copilot","bold":true}',Team:"TMFlugz.2Pilot",Tags:["EtiFlugz.2Alle","EtiFlugz.2Pilot"],Offers:{Recipes:[]},ActiveEffects:[{Id:2b,Amplifier:100b,Ambient:false,ShowParticles:false,Duration:2147483647},{Id:14b,Amplifier:0b,Ambient:false,ShowParticles:false,Duration:2147483647}],Attributes:[{Name:"minecraft:generic.knockback_resistance",Base:"1f"},{Name:"minecraft:generic.movement_speed",Base:"0f"}]}
 
-# Dem Piloten wird ein Holzschwert mit dem Namen Steuerkreuz gegeben. Damit lässt sich das Flugzeug steuern. Der Spieler bekommt außerdem ein Etikett, das dafür sorgt dass er im nächsten Tick das Flugzeug erstellt.
-give @p[team=TMFlugz.2Pilot] minecraft:wooden_sword{EigFlugz.2Alle:true,EigFlugz.2Steuer:true,AttributeModifiers:[{AttributeName:"minecraft:generic.attack_damage",Amount:-1,Name:"Extraschaden",Operation:0,UUID:[I;0,0,0,1],Slot:"mainhand"}],Unbreakable:true,Enchantments:[{id:-1}],HideFlags:6,display:{Name:'{"text":"Steuerkreuz","color":"gold","bold":true}',Lore:['"Wähle das Steuerkreuz"','"aus, um das Flugzeug zu fliegen"']} }
+# Dem Piloten wird ein Holzschwert mit dem Namen Steuer gegeben. Damit lässt sich das Flugzeug steuern. Der Spieler bekommt außerdem ein Etikett, das dafür sorgt dass er im nächsten Tick das Flugzeug erstellt.
+give @p[team=TMFlugz.2Pilot] minecraft:wooden_sword{EigFlugz.2Alle:true,EigFlugz.2Steuer:true,Unbreakable:true,HideFlags:6,AttributeModifiers:[{AttributeName:"minecraft:generic.attack_damage",Amount:-1,Name:"Extraschaden",Operation:0,UUID:[I;0,0,0,1],Slot:"mainhand"}],Enchantments:[{id:-1}],display:{Name:'{"text":"Steuer","color":"gold","bold":true}',Lore:['"Wähle das Steuer"','"aus, um das Flugzeug zu fliegen"']} }
 
-# Eine Nachricht an den Piloten, damit dieser weiss was er machen muss um das Flugzeug zu fahren.
-tellraw @p[team=TMFlugz.2Pilot] ["Flugzeug.2:\n",{"text":"Wähle das Steuerkreuz aus und laufe in die gewünschte Richtung um das Flugzeug zu fliegen. Klicke auf die Lore, um das Flugzeug von außen zu betrachten. Man kann das Flugzeug auch während man in der Lore ist steuern. Wenn man die Lore verlässt befindet man sich wieder im Flugzeug.","bold":true}]
+# Eine Nachricht an den Piloten, damit dieser weis was er machen muss um das Flugzeug zu fahren.
+tellraw @p[team=TMFlugz.2Pilot] ["Flugzeug.2:\n",{"text":"Wähle das Steuer aus und laufe in die gewünschte Richtung um das Flugzeug zu fliegen. Klicke auf die Lore, um das Flugzeug von außen zu betrachten. Man kann das Flugzeug auch während man in der Lore ist steuern. Wenn man die Lore verlässt befindet man sich wieder im Flugzeug.","bold":true}]
 
 # Der Chunk wird aktiviert.
 forceload add ~ ~

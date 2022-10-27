@@ -10,6 +10,8 @@ teleport @s ~ ~25 ~
 summon minecraft:marker ~ ~25 ~ {Tags:["EtiLuftS.3Alle","EtiLuftS.3Luftschiff"]}
 execute positioned ~ ~25 ~ run scoreboard players set @e[distance=..1,type=minecraft:marker,tag=EtiLuftS.3Luftschiff,sort=nearest,limit=1] PZLuftS.3Steuer 0
 
-# Der Name des Andockplatz-Rüstungsständers wird grau geförbt und er bekommt ein Etikett, um zu markieren, dass der Pilot an diesem gestartet ist.
+#summon minecraft:armor_stand ~ ~25 ~ {Small:true,Marker:true,Invisible:true,NoGravity:true,Tags:["EtiLuftS.3Alle","EtiLuftS.3Halter"],Passengers:[{id:"minecraft:chest_minecart",CustomNameVisible:true,CustomName:'{"text":"Steuern","bold":true}',Items:[{Slot:13b,id:"minecraft:lead",Count:1b},{Slot:22b,id:"minecraft:white_wool",Count:1b}],Tags:["EtiLuftS.3Alle","EtiLuftS.3Menu"]}]}
+
+# Der Name des Andockplatz-Rüstungsständers wird grau gefärbt und er bekommt ein Etikett, um zu markieren, dass der Pilot an diesem gestartet ist.
 data merge entity @e[distance=..1,tag=EtiLuftS.3Andockplatz,tag=!EtiLuftS.3PilotVorhanden,sort=nearest,limit=1] {CustomName:'{"text":"Andockplatz","color":"gray","bold":true}'}
 tag @e[distance=..1,type=minecraft:armor_stand,tag=EtiLuftS.3Andockplatz,tag=!EtiLuftS.3PilotVorhanden] add EtiLuftS.3PilotVorhanden

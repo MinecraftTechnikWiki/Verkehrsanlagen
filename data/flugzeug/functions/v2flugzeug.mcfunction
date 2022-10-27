@@ -1,5 +1,5 @@
 # Bevor das Flugzeug in die neue Richtung bewegt wird, werden alle Blöcke durch Luft ersetzt, die beim normalen Ersetzen droppen würden.
-fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minecraft:air replace #flugzeug:v2drop-bloecke
+fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minecraft:air replace #flugzeug:v2droppen
 
 # Wenn der Spieler das Flugzeug um 90° oder 180° dreht, würden manche Teile davon weiterhin in der Luft bleiben, diese werden überprüft und entfernt.
 execute rotated ~ 0 run fill ^-6 ^3 ^-22 ^6 ^9 ^-26 minecraft:air replace

@@ -1,15 +1,15 @@
-# Es wird von der Position des Spielers aus geprüft ob an der neuen Position Luft vorhanden ist, sodass dort das Luftschiff hingelangen kann und nur wenn die Prüfung erfolgreich ist, bekommt der Markierer das Etikett.
+# Es wird von der Position des Spielers aus geprüft, ob an der neuen Position Luft vorhanden ist, sodass dort das Flugzeug hingelangen kann und nur wenn die Prüfung erfolgreich ist, bekommt der Markierer das Etikett.
 execute rotated ~ 0 if block ~ ~-10 ~ minecraft:air if block ^ ^ ^14 minecraft:air if block ^ ^ ^-14 minecraft:air if block ^-6 ^ ^14 minecraft:air if block ^6 ^ ^14 minecraft:air if block ^-6 ^ ^-14 minecraft:air if block ^6 ^ ^-14 minecraft:air run tag @s add EtiFlugz.2NeueRichtung
 
 # Wenn der Markierer nicht das Etikett besitzt, wird eine Fehlermeldung ausgegeben und der Spieler wird an seine Ausgangsposition zurück teleportiert.
-execute if entity @s[tag=!EtiFlugz.2NeueRichtung] run tellraw @p[distance=..32,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] ["Flugzeug.2:\n",{"text":"Das Flugzeug kann in diese Richtung nicht gedreht oder gefahren werden.","color":"red","bold":true}]
+execute if entity @s[tag=!EtiFlugz.2NeueRichtung] run tellraw @p[distance=..32,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] ["Flugzeug.2:\n",{"text":"Das Flugzeug kann in diese Richtung nicht gedreht oder geflogen werden.","color":"red","bold":true}]
 execute positioned as @s[tag=!EtiFlugz.2NeueRichtung] run teleport @p[distance=..3,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] ~ ~ ~
 
 # Wenn der Spieler in der Lore sich in eine beliebige Richtung bewegen will, so wird deren Bewegung benutzt und in den Copiloten übertragen.
-execute if entity @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[0] double 0.00175 run data get entity @s Motion[0] 10000
-execute if entity @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[2] double 0.00175 run data get entity @s Motion[2] 10000
+#execute as @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[0] double 0.00175 run data get entity @s Motion[0] 10000
+#execute as @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[2] double 0.00175 run data get entity @s Motion[2] 10000
 
-# Der Luftschiff-Markierer wird an der neuen Position des Spielers zentriert teleportiert, mit Blickrichtung.
+# Der Flugzeug-Markierer wird an der neuen Position des Spielers zentriert teleportiert, mit Blickrichtung.
 teleport @s[tag=EtiFlugz.2NeueRichtung] ~ ~ ~ ~ ~
 
 # Je nach Blickwinkel des Spielers bekommt der Flugzeug-Rüstungsständer den Namen Oben, Geradeaus oder Unten.
@@ -41,3 +41,5 @@ execute at @e[tag=EtiFlugz.2NeueRichtung] rotated ~ 0 run function flugzeug:v2fl
 
 # Das Etikett wird anschließend wieder entfernt.
 tag @s[tag=EtiFlugz.2NeueRichtung] remove EtiFlugz.2NeueRichtung
+
+execute at @e[type=minecraft:marker,tag=EtiFlugz.2Flugzeug] run teleport @e[distance=..5,type=minecraft:villager,tag=EtiFlugz.2Ausgewaehlt] ~ ~ ~

@@ -5,7 +5,7 @@ scoreboard players set @s PZLuftS.3Steuer 0
 data merge entity @e[distance=..3,type=item,nbt={Item:{tag:{EigLuftS.3Steuer:true} } },sort=nearest,limit=1] {PickupDelay:0s}
 
 # Bevor das Luftschiff in die neue Richtung bewegt wird, werden alle Blöcke durch Luft ersetzt, die beim normalen Ersetzen droppen würden.
-execute at @e[distance=..5,type=minecraft:marker,tag=EtiLuftS.3Luftschiff,sort=nearest,limit=1] run fill ~15 ~15 ~15 ~-15 ~-15 ~-15 minecraft:air replace #luftschiff:v3drop-bloecke
+execute at @e[distance=..5,type=minecraft:marker,tag=EtiLuftS.3Luftschiff,sort=nearest,limit=1] run fill ~15 ~15 ~15 ~-15 ~-15 ~-15 minecraft:air replace #luftschiff:v3droppen
 
 # Der Luftschiff-Rüstungsständer besitzt einen Wert welcher jedes mal um eins verringert wird und immer dann wenn er null erreicht wird der Wert wieder aufgefüllt und dem Spieler wird ein Kohlestück aus dem Inventar entfernt.
 scoreboard players remove @e[distance=..3,type=minecraft:marker,tag=EtiLuftS.3Luftschiff,sort=nearest,limit=1,scores={PZLuftS.3Steuer=1..}] PZLuftS.3Steuer 1

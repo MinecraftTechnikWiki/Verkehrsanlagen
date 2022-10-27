@@ -10,7 +10,7 @@ gamemode creative @a[distance=..15,gamemode=!creative]
 
 # Der Andockplatz, das Luftschiff wie auch die Andockleine werden entfernt.
 execute at @e[tag=EtiLuftS.3Andockplatz] run fill ~-3 ~-2 ~-3 ~3 ~ ~3 minecraft:air replace
-execute at @e[tag=EtiLuftS.3Luftschiff] rotated ~ 0 run fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minecraft:air replace #luftschiff:v3drop-bloecke
+execute at @e[tag=EtiLuftS.3Luftschiff] rotated ~ 0 run fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minecraft:air replace #luftschiff:v3droppen
 execute at @e[tag=EtiLuftS.3Luftschiff] rotated ~ 0 run fill ~15 ~15 ~15 ~-15 ~-4 ~-15 minecraft:air replace
 execute at @e[type=minecraft:marker,tag=EtiLuftS.3Kette] run fill ~ ~ ~ ~ ~1 ~ minecraft:air replace minecraft:oak_fence
 
