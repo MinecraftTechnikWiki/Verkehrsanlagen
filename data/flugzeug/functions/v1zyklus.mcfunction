@@ -1,5 +1,5 @@
 # Wenn der Spieler das Schwert ausgewählt hat, erhält er zur Erkennung ein Etikett.
-tag @a[team=TMFlugz.1Pilot,nbt={SelectedItem:{tag:{EigFlugz.1Steuer:true} } }] add EtiFlugz.1Ausgewaehlt
+tag @a[team=TMFlugz.1Pilot,gamemode=!spectator,nbt={SelectedItem:{tag:{EigFlugz.1Steuer:true} } }] add EtiFlugz.1Ausgewaehlt
 
 scoreboard players set @a[tag=EtiFlugz.1Ausgewaehlt,tag=!EtiFlugz.1Auswahl] PZFlugz.1Wert -99
 

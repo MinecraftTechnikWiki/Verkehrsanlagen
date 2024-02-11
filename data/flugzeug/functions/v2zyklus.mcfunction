@@ -1,5 +1,5 @@
 # Wenn der Spieler das Schwert ausgewählt hat, erhält er zur Erkennung ein Etikett.
-tag @a[team=TMFlugz.2Pilot,nbt={SelectedItem:{tag:{EigFlugz.2Steuer:true} } }] add EtiFlugz.2Ausgewaehlt
+tag @a[team=TMFlugz.2Pilot,gamemode=!spectator,nbt={SelectedItem:{tag:{EigFlugz.2Steuer:true} } }] add EtiFlugz.2Ausgewaehlt
 
 # Nur wenn der Spieler das Holzschwert ausgewählt hat, bekommt er ein Etikett, wenn er in der Nähe der Lore sich befindet, die auf dem Halter-Rüstungsständer sitzt. Der Copilot erhält dann auch das Etikett.
 execute at @p[team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] run tag @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot] add EtiFlugz.2Ausgewaehlt

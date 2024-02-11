@@ -1,6 +1,8 @@
 # Das Punkte-Ziel wird entfernt.
 scoreboard objectives remove PZFlugz.1Wert
 
+gamemode creative @a[team=TMFlugz.1Pilot,gamemode=spectator]
+
 # Die Mannschaft der Piloten wird entfernt.
 team remove TMFlugz.1Pilot
 
