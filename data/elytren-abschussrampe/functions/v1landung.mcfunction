@@ -8,13 +8,13 @@ title @s[tag=EtiElyAb.1Abflug] actionbar ["",{"text":"Da du gelandet bist, wurde
 title @s[tag=!EtiElyAb.1Abflug] actionbar ["",{"text":"Das war keine gute Idee! Du stürzt jetzt ab!","color":"red","bold":true}]
 
 # Falls der Spieler die Elytren gedroppt hat, werden diese entfernt.
-execute if entity @s[tag=!EtiElyAb.1Abflug] run kill @e[type=minecraft:item,nbt={Item:{tag:{EigElyAb.1Elytren:true} } }]
+execute if entity @s[tag=!EtiElyAb.1Abflug] as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{EigElyAb.1Elytren:true}] run kill @s
 
 # Damit der Spieler beim freien Fall nicht zu Schaden kommt, erhält er den sanften-Fall-Effekt.
 effect give @s[tag=!EtiElyAb.1Abflug] minecraft:slow_falling 20 1 true
 
 # Die Elytren wird entfernt.
-clear @s minecraft:elytra{EigElyAb.1Elytren:true}
+clear @s minecraft:elytra[minecraft:custom_data~{EigElyAb.1Elytren:true}]
 
 # Die Gleit-Zeit wird wieder auf null zurück gesetzt.
 scoreboard players set @s PZElyAb.1Gleiten 0

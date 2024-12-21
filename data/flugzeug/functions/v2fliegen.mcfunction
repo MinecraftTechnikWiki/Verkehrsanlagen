@@ -1,45 +1,47 @@
-# Es wird von der Position des Spielers aus geprüft, ob an der neuen Position Luft vorhanden ist, sodass dort das Flugzeug hingelangen kann und nur wenn die Prüfung erfolgreich ist, bekommt der Markierer das Etikett.
-execute rotated ~ 0 if block ~ ~-10 ~ minecraft:air if block ^ ^ ^14 minecraft:air if block ^ ^ ^-14 minecraft:air if block ^-6 ^ ^14 minecraft:air if block ^6 ^ ^14 minecraft:air if block ^-6 ^ ^-14 minecraft:air if block ^6 ^ ^-14 minecraft:air run tag @s add EtiFlugz.2NeueRichtung
+# Die Variable wird auf den Start-Wert gesetzt. Ebenso bekommt der Markierer den Neigungs-Wert in seinen Namen gespeichert, damit er leichter abfragbar ist.
+scoreboard players set VarFlugz.2Fliegen PZFlugz.2Wert 0
+data modify entity @s CustomName set from entity @s data."EigFlugz.2Neigung"
 
-# Wenn der Markierer nicht das Etikett besitzt, wird eine Fehlermeldung ausgegeben und der Spieler wird an seine Ausgangsposition zurück teleportiert.
-execute if entity @s[tag=!EtiFlugz.2NeueRichtung] run tellraw @p[distance=..32,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] ["Flugzeug.2:\n",{"text":"Das Flugzeug kann in diese Richtung nicht gedreht oder geflogen werden.","color":"red","bold":true}]
-execute positioned as @s[tag=!EtiFlugz.2NeueRichtung] run teleport @p[distance=..3,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] ~ ~ ~
+# Prüfung für geradeaus.
+execute store result score VarFlugz.2Unbelegt PZFlugz.2Wert positioned ^-14 ^-2 ^15 run fill ^ ^ ^ ^28 ^9 ^ minecraft:structure_void replace minecraft:air
+execute if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 1.. positioned ^-14 ^-2 ^15 run fill ^ ^ ^ ^28 ^9 ^ minecraft:air replace minecraft:structure_void
+execute if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 290 run scoreboard players set VarFlugz.2Fliegen PZFlugz.2Wert 1
 
-# Wenn der Spieler in der Lore sich in eine beliebige Richtung bewegen will, so wird deren Bewegung benutzt und in den Copiloten übertragen.
-#execute as @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[0] double 0.00175 run data get entity @s Motion[0] 10000
-#execute as @p[tag=EtiFlugz.2Ausgewaehlt] store result entity @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] Motion[2] double 0.00175 run data get entity @s Motion[2] 10000
+# Prüfung für geradeaus und nach unten.
+scoreboard players set VarFlugz.2Unbelegt PZFlugz.2Wert 0
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1 if entity @s[name=!"Oben"] store result score VarFlugz.2Unbelegt PZFlugz.2Wert positioned ^-14 ^-3 ^15 run fill ^ ^ ^ ^28 ^ ^ minecraft:structure_void replace minecraft:air
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 1.. positioned ^-14 ^-3 ^15 run fill ^ ^ ^ ^28 ^ ^ minecraft:air replace minecraft:structure_void
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 29 run scoreboard players set VarFlugz.2Fliegen PZFlugz.2Wert 2
 
-# Der Flugzeug-Markierer wird an der neuen Position des Spielers zentriert teleportiert, mit Blickrichtung.
-teleport @s[tag=EtiFlugz.2NeueRichtung] ~ ~ ~ ~ ~
+# Prüfung für geradeaus und nach oben.
+scoreboard players set VarFlugz.2Unbelegt PZFlugz.2Wert 0
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1..2 if entity @s[name=!"Unten"] store result score VarFlugz.2Unbelegt PZFlugz.2Wert positioned ^-14 ^8 ^15 run fill ^ ^ ^ ^28 ^ ^ minecraft:structure_void replace minecraft:air
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1..2 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 1.. positioned ^-14 ^8 ^15 run fill ^ ^ ^ ^28 ^ ^ minecraft:air replace minecraft:structure_void
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 1..2 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 29 run scoreboard players add VarFlugz.2Fliegen PZFlugz.2Wert 2
 
-# Je nach Blickwinkel des Spielers bekommt der Flugzeug-Rüstungsständer den Namen Oben, Geradeaus oder Unten.
-data modify entity @s[tag=EtiFlugz.2NeueRichtung,x_rotation=-90..-45] data."EigFlugz.2Neigung" set value '{"bold":true,"color":"green","text":"Oben"}'
-data modify entity @s[tag=EtiFlugz.2NeueRichtung,x_rotation=-45..45] data."EigFlugz.2Neigung" set value '{"bold":true,"color":"aqua","text":"Geradeaus"}'
-data modify entity @s[tag=EtiFlugz.2NeueRichtung,x_rotation=45..90] data."EigFlugz.2Neigung" set value '{"bold":true,"color":"red","text":"Unten"}'
+# Prüfung für nach unten.
+scoreboard players set VarFlugz.2Unbelegt PZFlugz.2Wert 0
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 2 if entity @s[name="Unten"] store result score VarFlugz.2Unbelegt PZFlugz.2Wert positioned ^-14 ^-4 ^-15 run fill ^ ^ ^ ^28 ^ ^28 minecraft:structure_void replace minecraft:air
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 2 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 1.. positioned ^-14 ^-4 ^-15 run fill ^ ^ ^ ^28 ^ ^28 minecraft:air replace minecraft:structure_void
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 2 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 841 run scoreboard players set VarFlugz.2Fliegen PZFlugz.2Wert 5
 
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen] at @s if entity @e[distance=0.8..1.4,team=TMFlugz.2Pilot,tag=EtiFlugz.2Steuer,x_rotation=-90..-45,sort=nearest,limit=1] run data merge entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiFlugz.2Neigung,sort=nearest,limit=1] {CustomName:'{"bold":true,"color":"green","text":"Oben"}'}
+# Prüfung für nach oben.
+scoreboard players set VarFlugz.2Unbelegt PZFlugz.2Wert 0
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 3 if entity @s[name="Oben"] store result score VarFlugz.2Unbelegt PZFlugz.2Wert positioned ^-14 ^9 ^-15 run fill ^ ^ ^ ^28 ^ ^28 minecraft:structure_void replace minecraft:air
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 3 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 1.. positioned ^-14 ^9 ^-15 run fill ^ ^ ^ ^28 ^ ^28 minecraft:air replace minecraft:structure_void
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 3 if score VarFlugz.2Unbelegt PZFlugz.2Wert matches 841 run scoreboard players set VarFlugz.2Fliegen PZFlugz.2Wert 6
 
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen] at @s if entity @e[distance=0.8..1.4,team=TMFlugz.2Pilot,tag=EtiFlugz.2Steuer,x_rotation=-45..45,sort=nearest,limit=1] run data merge entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiFlugz.2Neigung,sort=nearest,limit=1] {CustomName:'{"bold":true,"color":"aqua","text":"Geradeaus"}'}
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen] at @s if entity @e[distance=0.8..1.4,team=TMFlugz.2Pilot,tag=EtiFlugz.2Steuer,x_rotation=45..90,sort=nearest,limit=1] run data merge entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiFlugz.2Neigung,sort=nearest,limit=1] {CustomName:'{"bold":true,"color":"red","text":"Unten"}'}
+# Wenn sich keine Luft voraus befindet, wird eine Meldung ausgegeben und der Markierer wird an die alte Position zurück versetzt.
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 0..3 run tellraw @p[distance=..32,tag=EtiFlugz.2Ausgewaehlt] ["Flugzeug.2:\n",{"text":"Luftraum ist blockiert!","color":"red","bold":true}]
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 0..3 run teleport @s @e[distance=..2,type=minecraft:marker,tag=EtiFlugz.2AltePosition,sort=nearest,limit=1]
 
-# Der Flugzeug-Rüstungsständer wird an der neuen Position des Spielers zentriert teleportiert, mit Blickrichtung.
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen] at @s at @e[distance=0.8..1.4,team=TMFlugz.2Pilot,tag=EtiFlugz.2Steuer,sort=nearest,limit=1] align xz run teleport @s ~0.5 ~ ~0.5 ~ ~
+# Wenn der Luftraum frei ist, wird der Flugzeug-Markierer nach vorne und nach oben oder unten teleportiert, abhängig davon wo er hin soll.
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 4..6 run teleport @s ^ ^ ^1
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 5 at @s run teleport @s ~ ~-1 ~
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 6 at @s run teleport @s ~ ~1 ~
 
-# Wenn der Rüstungsständer in eine Richtung schaut in die er bisher noch nicht geschaut hat (Name), wird er genau in die Himmelsrichtung ausgerichtet und bekommt als Namen den der Himmelsrichtung.
-data merge entity @s[tag=EtiFlugz.2NeueRichtung,y_rotation=135..-135,name=!"Norden"] {CustomName:'{"bold":true,"color":"blue","text":"Norden"}',Rotation:[180.0f,0.0f]}
-data merge entity @s[tag=EtiFlugz.2NeueRichtung,y_rotation=-135..-45,name=!"Osten"] {CustomName:'{"bold":true,"color":"gold","text":"Osten"}',Rotation:[270.0f,0.0f]}
-data merge entity @s[tag=EtiFlugz.2NeueRichtung,y_rotation=-45..45,name=!"Süden"] {CustomName:'{"bold":true,"color":"blue","text":"Süden"}',Rotation:[0.0f,0.0f]}
-data merge entity @s[tag=EtiFlugz.2NeueRichtung,y_rotation=45..135,name=!"Westen"] {CustomName:'{"bold":true,"color":"gold","text":"Westen"}',Rotation:[90.0f,0.0f]}
+# Der Rüstungsständer der die lore trägt, wird an die neue Position gebracht.
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 4..6 at @s run teleport @e[type=minecraft:armor_stand,tag=EtiFlugz.2Halter,sort=nearest,limit=1] ^ ^ ^8
 
-#execute as @e[tag=EtiFlugz.2NeueRichtung,y_rotation=135..-135,name=!"Norden"] run data merge entity @s {CustomName:'{"bold":true,"color":"blue","text":"Norden"}',Rotation:[180.0f,0.0f]}
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen,y_rotation=-135..-45,name=!"Osten"] run data merge entity @s {CustomName:'{"bold":true,"color":"gold","text":"Osten"}',Rotation:[270.0f,0.0f]}
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen,y_rotation=-45..45,name=!"Süden"] run data merge entity @s {CustomName:'{"bold":true,"color":"blue","text":"Süden"}',Rotation:[0.0f,0.0f]}
-#execute as @e[type=minecraft:marker,tag=EtiFlugz.2Fliegen,y_rotation=45..135,name=!"Westen"] run data merge entity @s {CustomName:'{"bold":true,"color":"gold","text":"Westen"}',Rotation:[90.0f,0.0f]}
-
-# Der Flugzeug-Markierer ruft die Flugzeug-Funktion auf, wenn dieser das Etikett bekommen hat, welches vergeben wird, wenn der Spieler mit dem Flugzeug fliegen möchte.
-execute at @e[tag=EtiFlugz.2NeueRichtung] rotated ~ 0 run function flugzeug:v2flugzeug
-
-# Das Etikett wird anschließend wieder entfernt.
-tag @s[tag=EtiFlugz.2NeueRichtung] remove EtiFlugz.2NeueRichtung
-
-execute at @e[type=minecraft:marker,tag=EtiFlugz.2Flugzeug] run teleport @e[distance=..5,type=minecraft:villager,tag=EtiFlugz.2Ausgewaehlt] ~ ~ ~
+# Wenn der Luftraum frei ist, wird von der aktualisierten Position des Flugzeugs die Flugzeug-Funktion aufgerufen.
+execute if score VarFlugz.2Fliegen PZFlugz.2Wert matches 4..6 at @s run function flugzeug:v2flugzeug

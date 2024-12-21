@@ -11,4 +11,4 @@ execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Bauwerk] positioned ~ ~2 
 scoreboard players add @a[tag=EtiElyAb.1Abflug] PZElyAb.1Gleiten 1
 
 # Wenn in der Nähe der Abschussrampe ein Abschussrampen-Rüstungsständer gedroppt wurde, wird die Entfernen-Funktion geladen.
-execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Bauwerk] as @e[distance=..4,type=minecraft:item,nbt={Item:{tag:{EigElyAb.1Bauwerk:true} } },sort=nearest,limit=1] run function elytren-abschussrampe:v1entfernen
+execute at @e[type=minecraft:armor_stand,tag=EtiElyAb.1Bauwerk] as @e[distance=..4,type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{EigElyAb.1Bauwerk:true} } } },sort=nearest,limit=1] run function elytren-abschussrampe:v1entfernen

@@ -1,6 +1,6 @@
 # Die aktuelle Anzahl des Drops wird ausgelesen und um eins erhöht.
-execute store result score VarElyAb.1Anzahl PZElyAb.1Gleiten run data get entity @s Item.Count
-execute store result entity @s Item.Count byte 1 run scoreboard players add VarElyAb.1Anzahl PZElyAb.1Gleiten 1
+execute store result score VarElyAb.1Anzahl PZElyAb.1Gleiten run data get entity @s Item.count
+execute store result entity @s Item.count byte 1 run scoreboard players add VarElyAb.1Anzahl PZElyAb.1Gleiten 1
 
 # Die Abschussrampe wird entfernt, die droppenden Teppiche ebenfalls.
 fill ~-3 ~ ~-3 ~3 ~3 ~3 minecraft:air replace

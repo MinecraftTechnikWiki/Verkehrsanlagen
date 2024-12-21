@@ -1,10 +1,10 @@
 # Wenn der Spieler das Schwert ausgewählt hat, erhält er zur Erkennung ein Etikett.
-tag @a[team=TMLuftS.2Pilot,gamemode=!spectator,nbt={SelectedItem:{tag:{EigLuftS.2Steuer:true} } }] add EtiLuftS.2Ausgewaehlt
+execute as @a[team=TMLuftS.2Pilot,gamemode=!spectator] if items entity @s weapon.* *[minecraft:custom_data~{EigLuftS.2Steuer:true}] run tag @s add EtiLuftS.2Ausgewaehlt
 
-# Spieler die das Etikett besitzen laden von sich aus die Sensor-Funktion.
+# Spieler die das Etikett besitzen laden von sich aus die Steuern-Funktion.
 execute as @a[tag=EtiLuftS.2Ausgewaehlt] at @s if block ~ ~-1 ~ minecraft:oak_trapdoor[open=false] as @e[distance=..2,type=minecraft:marker,tag=EtiLuftS.2Luftschiff] align xyz positioned ~0.5 ~ ~0.5 run function luftschiff:v2steuern
-##execute as @e[type=minecraft:marker,tag=EtiLuftS.2Luftschiff] at @s at @p[distance=0.8..1.5,tag=EtiLuftS.2Ausgewaehlt,gamemode=!spectator] if block ~ ~-1 ~ minecraft:oak_trapdoor[open=false] align xyz positioned ~0.5 ~ ~0.5 run function luftschiff:v2steuern
 
+# Dem Spieler wird eine Titel-Nachricht angezeigt, die den aktuellen Zustand der Steuerung anzeigt.
 title @a[tag=EtiLuftS.2Ausgewaehlt,tag=!EtiLuftS.2Auswahl] actionbar ["",{"text":"Steuer ausgewählt == ","color":"gray","bold":true},{"text":"wahr","color":"green","bold":true}]
 title @a[tag=!EtiLuftS.2Ausgewaehlt,tag=EtiLuftS.2Auswahl] actionbar ["",{"text":"Steuer ausgewählt == ","color":"gray","bold":true},{"text":"falsch","color":"red","bold":true}]
 

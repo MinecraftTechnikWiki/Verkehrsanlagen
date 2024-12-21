@@ -9,9 +9,9 @@ team add TMLuftS.3Pilot ["Luftschiff.3: ",{"text":"Piloten","bold":true}]
 gamemode survival @a[distance=..15,gamemode=!survival]
 
 # Dem nächstgelegenen Spieler werden ein Rüstungsständer, eine Leine und 64 Kohle ins Inventar gegeben.
-give @a[distance=..15] minecraft:armor_stand{EigLuftS.3Alle:true,display:{Name:'{"text":"Andockplatz","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um eine Landeplattform für"','"Luftschiffe zu erstellen"']},EntityTag:{Invisible:true,Marker:true,NoGravity:true,Tags:["EtiLuftS.3Alle","EtiLuftS.3Andockplatz","EtiLuftS.3Bauwerk"]} }
-give @a[distance=..15] minecraft:lead{EigLuftS.3Alle:true,display:{Lore:['"Wirf die Leine mit Q um"','"zum Luftschiff oder"','"Andockplatz zu gelangen"'] } } 1
-give @a[distance=..15] minecraft:coal{EigLuftS.3Alle:true} 64
+give @a[distance=..15] minecraft:armor_stand[minecraft:entity_data={Invisible:true,Marker:true,NoGravity:true,Tags:["EtiLuftS.3Alle","EtiLuftS.3Andockplatz","EtiLuftS.3Bauwerk"],id:"minecraft:armor_stand"},minecraft:lore=['"Platziere den Rüstungsständer"','"um eine Landeplattform für"','"Luftschiffe zu erstellen"'],minecraft:custom_name='{"text":"Andockplatz","bold":true}',minecraft:custom_data={EigLuftS.3Alle:true}]
+give @a[distance=..15] minecraft:lead[minecraft:lore=['"Wirf die Leine mit Q um"','"zum Luftschiff oder"','"Andockplatz zu gelangen"'],minecraft:custom_data={EigLuftS.3Alle:true}] 1
+give @a[distance=..15] minecraft:coal[minecraft:custom_data={EigLuftS.3Alle:true}] 64
 
 # Der Chunk wird aktiviert.
 forceload add ~ ~

@@ -1,5 +1,5 @@
 # Bei Auswahl des magischen Stocks wird ein Etikett vergeben, damit man nach diesen prüfen kann.
-tag @a[nbt={SelectedItem:{tag:{EigTranPR.1Roehre:true} } }] add EtiTranPR.1Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigTranPR.1Roehre:true}] run tag @s add EtiTranPR.1Ausgewaehlt
 
 # Wählt der Spieler den Stock gerade in diesen Moment aus, wird von ihm aus die Röhren-Funktion geladen.
 execute as @a[tag=EtiTranPR.1Ausgewaehlt,tag=!EtiTranPR.1Auswahl] at @s run function transport-roehre:v1roehre

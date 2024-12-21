@@ -1,3 +1,3 @@
-# Wenn der Spieler in der Lore sitzt, wird der Copilot von der Rotation genauso ausgerichtet wie der Spieler. Anschließend wird der Spieler 30 Meter genau hinter ihm in seiner Blickrichtung teleportiert. So erhält der Spieler die dritte-Person-Ansicht.
-execute as @e[type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] positioned as @s rotated as @p[distance=..32,team=TMFlugz.2Pilot] run teleport @s ~ ~ ~ ~ ~
-execute as @e[type=minecraft:armor_stand,tag=EtiFlugz.2Halter,sort=nearest,limit=1] at @e[distance=..32,type=minecraft:villager,team=TMFlugz.2Pilot,sort=nearest,limit=1] run teleport @s ^ ^0.5 ^-30
+# Wenn der Spieler in der Lore sitzt und dabei auf das Interaktionsobjekt geklickt hat, wird der Markierer für die Ansicht von der Rotation genauso ausgerichtet wie der Spieler. Anschließend wird der Spieler 30 Meter genau hinter ihm in seiner Blickrichtung teleportiert. So erhält der Spieler die dritte-Person-Ansicht.
+execute as @e[distance=..32,type=minecraft:marker,tag=EtiFlugz.2Sicht,sort=nearest,limit=1] positioned as @s rotated as @p[distance=..32,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] run teleport @s ~ ~ ~ ~ ~
+execute as @e[type=minecraft:armor_stand,tag=EtiFlugz.2Halter,sort=nearest,limit=1] at @e[distance=..32,type=minecraft:marker,tag=EtiFlugz.2Sicht,sort=nearest,limit=1] run teleport @s ^ ^0.5 ^-30

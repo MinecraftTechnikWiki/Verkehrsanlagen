@@ -2,7 +2,7 @@
 scoreboard players set @s PZLuftS.3Steuer 0
 
 # Das Holzschwert das geworfen wurde bekommt die Eigenschaft, dass es sofort wieder aufgehoben werden kann.
-data merge entity @e[distance=..3,type=item,nbt={Item:{tag:{EigLuftS.3Steuer:true} } },sort=nearest,limit=1] {PickupDelay:0s}
+data merge entity @e[distance=..3,type=item,nbt={Item:{components:{"minecraft:custom_data":{EigLuftS.3Steuer:true} } } },sort=nearest,limit=1] {PickupDelay:0s}
 
 # Bevor das Luftschiff in die neue Richtung bewegt wird, werden alle Blöcke durch Luft ersetzt, die beim normalen Ersetzen droppen würden.
 execute at @e[distance=..5,type=minecraft:marker,tag=EtiLuftS.3Luftschiff,sort=nearest,limit=1] run fill ~15 ~15 ~15 ~-15 ~-15 ~-15 minecraft:air replace #luftschiff:v3droppen
