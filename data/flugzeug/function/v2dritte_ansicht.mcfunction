@@ -1,0 +1,3 @@
+# Wenn der Spieler in der Lore sitzt und dabei auf das Interaktionsobjekt geklickt hat, wird der Markierer für die Ansicht von der Rotation genauso ausgerichtet wie der Spieler. Anschließend wird der Spieler 30 Meter genau hinter ihm in seiner Blickrichtung teleportiert. So erhält der Spieler die dritte-Person-Ansicht.
+execute as @n[distance=..32,type=minecraft:marker,tag=EtiFlugz.2Sicht] positioned as @s rotated as @p[distance=..32,team=TMFlugz.2Pilot,tag=EtiFlugz.2Ausgewaehlt] run teleport @s ~ ~ ~ ~ ~
+execute as @n[type=minecraft:armor_stand,tag=EtiFlugz.2Halter] at @n[distance=..32,type=minecraft:marker,tag=EtiFlugz.2Sicht] run teleport @s ^ ^0.5 ^-30
